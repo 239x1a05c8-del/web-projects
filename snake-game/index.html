@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Snake Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loading overlay shown until the game assets are ready -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-card">
+      <div class="loader-spinner"></div>
+      <p>Warming up the arcade...</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="game-header">
+      <div class="logo-card">
+        <div class="logo-mark">S</div>
+        <div>
+          <h1>Snake Arena</h1>
+          <p>Neon arcade snake with premium visuals, sound, and smooth gameplay.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="mute-btn" class="btn icon-btn" aria-label="Mute audio">🔊</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="play-area glass-card">
+        <div class="canvas-shell">
+          <canvas id="game-canvas" width="400" height="400"></canvas>
+        </div>
+
+        <div class="info-bar">
+          <div class="info-item">
+            <span>Score</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="info-item">
+            <span>High Score</span>
+            <strong id="high-score-value">0</strong>
+          </div>
+          <div class="info-item">
+            <span>Level</span>
+            <strong id="level-value">1</strong>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <button id="start-btn" class="btn primary">Start</button>
+          <button id="pause-btn" class="btn secondary" disabled>Pause</button>
+          <button id="resume-btn" class="btn secondary" disabled>Resume</button>
+          <button id="restart-btn" class="btn tertiary">Restart</button>
+        </div>
+      </section>
+
+      <aside class="sidebar glass-card">
+        <div class="sidebar-panel">
+          <h2>How to Play</h2>
+          <p>Use the arrow keys or WASD to guide the snake. Eat the glowing food to grow and climb the leaderboard.</p>
+          <ul>
+            <li><strong>Eat food</strong> to grow longer and score points.</li>
+            <li><strong>Avoid walls</strong> and your own tail.</li>
+            <li><strong>Speed increases</strong> as you level up.</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-panel accent-panel hidden">
+          <h3>Ready in</h3>
+          <div id="countdown-display" class="countdown-display">3</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Game over overlay displayed after collision -->
+    <div id="game-over-screen" class="overlay hidden">
+      <div class="overlay-card">
+        <h2>Game Over</h2>
+        <p class="overlay-text">Your final score is <span id="final-score">0</span>.</p>
+        <p class="overlay-text">Best score: <span id="final-high-score">0</span></p>
+        <button id="play-again-btn" class="btn primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

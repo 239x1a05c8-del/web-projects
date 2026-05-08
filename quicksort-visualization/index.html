@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quicksort Visualization</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>Quicksort Visualization</h1>
+      <p>Watch Quicksort partition arrays in real time with pivot highlighting, animated swaps, and speed control.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls-panel">
+      <div class="control-group">
+        <button id="randomize-btn" class="button">Randomize Array</button>
+        <button id="start-btn" class="button primary">Start Quicksort</button>
+        <button id="reset-btn" class="button">Reset</button>
+      </div>
+      <div class="control-group speed-group">
+        <label for="speed-slider">Animation Speed</label>
+        <input id="speed-slider" type="range" min="1" max="100" value="50" />
+        <span id="speed-value">Medium</span>
+      </div>
+      <div class="control-group info-group">
+        <p><strong>Pivot:</strong> <span id="pivot-value">—</span></p>
+        <p><strong>Status:</strong> <span id="status-text">Ready to sort</span></p>
+      </div>
+    </section>
+
+    <section id="bar-container" class="bar-container"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
